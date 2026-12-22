@@ -6,7 +6,6 @@ build-backend = "setuptools.build_meta"
 name = "polyphony"
 version = "0.3.0.dev0"
 description = "An MCP server that hands isolated tasks to Antigravity (agy)"
-readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Ali Adi" }]
 keywords = ["mcp", "claude-code", "antigravity", "gemini", "agents"]
