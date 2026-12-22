@@ -634,7 +634,6 @@ def test_status_has_no_withheld_key_when_nothing_was(server, repo, fake_agy):
     assert "withheld" not in status
 
 
-# The fake agy keeps its prompt (given as -p=<text>) and its argv beside the copy.
 def _record_prompt(fake_agy):
     fake_agy('for a in "$@"; do case "$a" in -p=*) printf "%s" "${a#-p=}" > ../prompt.txt;; '
              'esac; done; echo "$@" > ../argv.txt')

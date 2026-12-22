@@ -64,7 +64,6 @@ def load_project(file: Path, repo: Path | None = None) -> ProjectConfig:
             f"not {models!r}."
         )
     max_parallel = data.get("max_parallel")
-    # YAML `true` is a bool, and bool is an int subclass
     if max_parallel is not None and (type(max_parallel) is not int or max_parallel < 1):
         raise ConfigError(f"{file}: max_parallel must be a positive integer, not {max_parallel!r}.")
 

@@ -3,8 +3,6 @@ from pathlib import Path
 
 PKG = Path(__file__).resolve().parents[1] / "polyphony"
 
-# Once 24 modules were imported by nothing and their own tests still passed, so this walks the import graph.
-# cli is the console script and worker is launched with python -m by jobs.launch, so neither is imported.
 ENTRY_POINTS = ["polyphony.cli", "polyphony.worker"]
 
 
