@@ -45,7 +45,6 @@ def store(tmp_path):
     return JobStore(tmp_path / "home")
 
 
-# Fake agy: runs the prompt's first paragraph as shell and keeps the prompt and argv beside the copy.
 SHELL_AGY = """for a; do case "$a" in -p=*) p="${a#-p=}";; esac; done
 printf '%s' "$p" > ../prompt.txt
 printf '%s\\n' "$@" > ../argv.txt

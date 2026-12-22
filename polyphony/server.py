@@ -216,7 +216,6 @@ def _brief(store: JobStore, job: Job) -> dict:
 
 @contextmanager
 def _watching(store: JobStore, job_ids: list[str]):
-    # replacing job.json writes the job dir; a worker that dies writes nothing, hence the periodic wake
     kq = select.kqueue()
     fds = []
     try:

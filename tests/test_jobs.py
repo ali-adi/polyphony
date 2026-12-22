@@ -180,7 +180,6 @@ def test_launch_runs_detached_and_leaves_no_zombie(store, repo, fake_agy, wait_f
     job = wait_for(store, job.id, {"succeeded", "failed", "died"})
     assert job.state == "succeeded", store.output_path(job.id).read_text()
     assert job.files_changed == ["from_agy.txt"]
-    # the worker was reparented away from us, so it is not our child to reap
     with pytest.raises(ChildProcessError):
         os.waitpid(job.pid, os.WNOHANG)
 
@@ -1025,7 +1024,7 @@ def test_a_commondir_file_cannot_share_another_repos_git_dir(store, repo):
 
 
 def test_a_stale_worker_does_not_run_a_revised_job(store, repo):
-    job = _job(store, repo, "echo run >> runs.txt; exit 0")  # exit: the rest of a revised prompt is prose
+    job = _job(store, repo, "echo run >> runs.txt; exit 0")
     job.state = "cancelled"
     store.save(job)
     revise(store, job.id, "again")

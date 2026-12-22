@@ -62,7 +62,6 @@ def agy_usage(timeout: int = 60) -> dict:
 
 
 def quota_group(model: str) -> str:
-    # ponytail: agy names groups, not models; a new family needs a line here.
     if model.startswith("gemini-4-argon"):
         return "Gemini 4 Argon"
     if model.startswith("gemini"):
